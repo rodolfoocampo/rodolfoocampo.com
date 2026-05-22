@@ -1,0 +1,66 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const all = await getCollection('papers');
+
+// sort: in-press first, then by year descending
+const papers = all.sort((a, b) => {
+  if (a.data.inPress && !b.data.inPress) return -1;
+  if (!a.data.inPress && b.data.inPress) return 1;
+  return b.data.year - a.data.year;
+});
+---
+<BaseLayout title="Research — Rodolfo Ocampo">
+
+  <section class="pagehead">
+    <div class="crumbs"><a href="/">home</a> &nbsp;/&nbsp; research</div>
+    <h1>Research on <em>human–AI co-creativity</em></h1>
+    <p>Published academic work on how people interact with generative AI — frameworks for evaluating co-creative systems, methods for integrating AI into creative workflows, and experiments using LLMs to give meaning to sound and data.</p>
+  </section>
+
+  <section class="thesis">
+    <div class="thesis-card">
+      <div class="badge">PhD<br /><span>2026</span></div>
+      <div>
+        <h2>Designing for Human–AI Co-Creativity: Framework, Principles and Practice</h2>
+        <div class="meta">Creative Technologies Research Lab · supervisors: Bown, Grace</div>
+      </div>
+      <a href="#" class="btn">Read the thesis →</a>
+    </div>
+  </section>
+
+  <section class="papers">
+    <h2>Published <em>papers</em></h2>
+    <div class="subhead">{papers.length} papers, 2022–2026.</div>
+
+    {papers.map((paper, i) => {
+      const num = String(papers.length - i).padStart(2, '0');
+      const yearLabel = paper.data.inPress ? 'in press' : String(paper.data.year);
+      const linkHref = paper.data.url ?? paper.data.pdf ?? '#';
+      return (
+        <article class="paper">
+          <div class="num">{num}</div>
+          <div class="year">{yearLabel}</div>
+          <div class="body">
+            <a href={linkHref} class="title">{paper.data.title}</a>
+            <div class="authors">{paper.data.authors.join(', ')}</div>
+            <div class="venue">{paper.data.venue}</div>
+            {paper.data.tags.length > 0 && (
+              <div class="tags">
+                {paper.data.tags.map((tag) => <span class="tag">{tag}</span>)}
+              </div>
+            )}
+          </div>
+          <div class="links">
+            {paper.data.url || paper.data.pdf
+              ? <a href={linkHref}>paper</a>
+              : <a>soon</a>
+            }
+          </div>
+        </article>
+      );
+    })}
+  </section>
+
+</BaseLayout>

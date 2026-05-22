@@ -1,0 +1,125 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PortraitSVG from '../components/PortraitSVG.astro';
+import { getCollection } from 'astro:content';
+
+const papers = await getCollection('papers');
+const talks = await getCollection('talks');
+
+const recent = [
+  { year: 2026, title: "Designing for Human–AI Co-Creativity: Framework, Principles and Practice", venue: "PhD thesis · CTRL", href: "#" },
+  { year: 2024, title: "Interpretative Data Sonification at the Sydney Opera House", venue: "SMC 2024, Porto", href: "https://smcnetwork.org/smc2024/papers/SMC2024_paper_id243.pdf" },
+  { year: 2024, title: "Integrating generative AI into creative workflows: consistency, scene control, and refinement", venue: "ICCC 2024, Jönköping", href: "https://computationalcreativity.net/iccc24/papers/ICCC24_paper_199.pdf" },
+  { year: 2023, title: "Talk on the creative possibilities of AI", venue: "Sunrise Festival", href: "https://www.youtube.com/watch?v=1DDvtzk0QWU" },
+];
+
+const paperCount = papers.length;
+const talkCount = talks.length;
+---
+<BaseLayout title="Rodolfo Ocampo">
+
+  <section class="hero">
+    <div>
+      <div class="eyebrow">Hi, I'm Rodolfo —</div>
+      <h1>
+        I research how AI can <em>augment</em> human creativity,
+        <span class="strike">not replace it.</span>
+      </h1>
+      <p class="lede">
+        I'm an applied <strong>human–AI interaction researcher</strong> and creative technologist. I work as both <em>scientist</em> — studying how people interact with AI through prototypes and tools in the wild — and <em>artist</em> — making work with these technologies to understand how they reshape creative practice.
+        <br /><br />
+        Currently <strong>Senior Applied AI Researcher at Canva</strong>, where I prototype new generative-AI experiences and help bring research-grade capabilities to millions of people. Previously a PhD researcher at the Creative Technologies Research Lab, where I wrote my thesis on <em>Designing for Human–AI Co-Creativity</em>.
+      </p>
+    </div>
+    <PortraitSVG />
+  </section>
+
+  <section class="practice">
+    <div>
+      <h3>as a scientist</h3>
+      <p>I study how people actually interact with AI — both with the prototypes I build in the lab, and with the tools that are now in the wild reaching millions of users. I'm interested in dialogue-based interaction, creative workflows, and how to evaluate co-creative systems.</p>
+    </div>
+    <div>
+      <h3>as an artist</h3>
+      <p>I make installations, immersive multisensory works, and sound pieces — including a continuous data-sonification work at the Sydney Opera House. The art is a way of asking, first-hand, what these technologies feel like to think and create with.</p>
+    </div>
+  </section>
+
+  <section class="sections-intro">
+    <h2>What's here</h2>
+    <p>Wander through the work — or pick a thread to follow.</p>
+  </section>
+
+  <section class="sections">
+    <a href="/research/" class="section-card">
+      <svg class="ico" viewBox="0 0 60 60">
+        <rect x="10" y="10" width="32" height="40" fill="#fcf8ec" stroke="#1f1a14" stroke-width="1.5" transform="rotate(-3 26 30)" />
+        <rect x="14" y="8"  width="32" height="40" fill="#fcf8ec" stroke="#1f1a14" stroke-width="1.5" transform="rotate(2 30 28)" />
+        <rect x="13" y="6"  width="32" height="40" fill="#fcf8ec" stroke="#1f1a14" stroke-width="1.5" />
+        <line x1="18" y1="14" x2="40" y2="14" stroke="#1f1a14" stroke-width="0.8" />
+        <line x1="18" y1="20" x2="36" y2="20" stroke="#1f1a14" stroke-width="0.8" />
+        <line x1="18" y1="26" x2="40" y2="26" stroke="#1f1a14" stroke-width="0.8" />
+        <line x1="18" y1="32" x2="32" y2="32" stroke="#1f1a14" stroke-width="0.8" />
+      </svg>
+      <h3>Research</h3>
+      <div class="count">{paperCount} papers · one thesis</div>
+      <p>Published work on human–AI co-creativity, generative AI in creative workflows, and LLM-based data sonification.</p>
+    </a>
+
+    <a href="/projects/" class="section-card">
+      <svg class="ico" viewBox="0 0 60 60">
+        <line x1="8"  y1="52" x2="30" y2="8"  stroke="#1f1a14" stroke-width="1.8" />
+        <line x1="52" y1="52" x2="30" y2="8"  stroke="#1f1a14" stroke-width="1.8" />
+        <line x1="16" y1="32" x2="44" y2="32" stroke="#1f1a14" stroke-width="1.5" />
+        <rect x="14" y="14" width="32" height="22" fill="#f5e3c0" stroke="#1f1a14" stroke-width="1.5" />
+        <circle cx="24" cy="24" r="3" fill="#b85040" />
+        <path d="M 28 28 Q 33 22, 38 28" stroke="#5a8c4a" stroke-width="1.4" fill="none" />
+      </svg>
+      <h3>Creative Projects</h3>
+      <div class="count">installations &amp; experiments</div>
+      <p>Multisensory installations and sound work — including a piece at the Sydney Opera House — plus generative-AI experiments.</p>
+    </a>
+
+    <a href="/talks/" class="section-card">
+      <svg class="ico" viewBox="0 0 60 60">
+        <ellipse cx="30" cy="22" rx="9" ry="13" fill="#fcf8ec" stroke="#1f1a14" stroke-width="1.5" />
+        <line x1="23" y1="18" x2="37" y2="18" stroke="#1f1a14" stroke-width="0.8" />
+        <line x1="23" y1="24" x2="37" y2="24" stroke="#1f1a14" stroke-width="0.8" />
+        <line x1="30" y1="38" x2="30" y2="50" stroke="#1f1a14" stroke-width="1.6" />
+        <line x1="20" y1="52" x2="40" y2="52" stroke="#1f1a14" stroke-width="1.6" />
+      </svg>
+      <h3>Talks &amp; Writing</h3>
+      <div class="count">{talkCount} appearances</div>
+      <p>Sunrise Festival, WIPO, ABC Radio, The Conversation, The Guardian, and The Australian — on AI, art, and creativity.</p>
+    </a>
+
+    <a href="/about/" class="section-card">
+      <svg class="ico" viewBox="0 0 60 60">
+        <circle cx="30" cy="22" r="10" fill="#fcf8ec" stroke="#1f1a14" stroke-width="1.5" />
+        <path d="M 12 52 Q 12 34, 30 34 Q 48 34, 48 52" fill="#fcf8ec" stroke="#1f1a14" stroke-width="1.5" />
+        <circle cx="26" cy="21" r="0.9" fill="#1f1a14" />
+        <circle cx="34" cy="21" r="0.9" fill="#1f1a14" />
+        <path d="M 26 27 Q 30 30, 34 27" stroke="#1f1a14" stroke-width="1" fill="none" />
+      </svg>
+      <h3>About</h3>
+      <div class="count">the longer story</div>
+      <p>The arc from PhD to Canva. How the artist and the scientist sides of the practice feed each other.</p>
+    </a>
+  </section>
+
+  <div class="featured-wrap">
+    <section class="featured">
+      <h2>A few <em>recent</em> things</h2>
+      <div class="featured-list">
+        {recent.map((item) => (
+          <div class="featured-item">
+            <span class="year">{item.year}</span>
+            <span class="title"><a href={item.href}>{item.title}</a></span>
+            <span class="venue">{item.venue}</span>
+          </div>
+        ))}
+      </div>
+    </section>
+  </div>
+
+</BaseLayout>

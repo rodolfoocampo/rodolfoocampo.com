@@ -1,0 +1,15 @@
+---
+const path = Astro.url.pathname;
+const isActive = (prefix: string) => path === prefix || path.startsWith(prefix + (prefix.endsWith('/') ? '' : '/'));
+---
+<header>
+  <a href="/" class="brand">Rodolfo Ocampo</a>
+  <nav>
+    <ul>
+      <li><a href="/research/" class:list={[isActive('/research') && 'active']}>Research</a></li>
+      <li><a href="/projects/" class:list={[isActive('/projects') && 'active']}>Projects</a></li>
+      <li><a href="/talks/" class:list={[isActive('/talks') && 'active']}>Talks &amp; Writing</a></li>
+      <li><a href="/about/" class:list={[isActive('/about') && 'active']}>About</a></li>
+    </ul>
+  </nav>
+</header>
